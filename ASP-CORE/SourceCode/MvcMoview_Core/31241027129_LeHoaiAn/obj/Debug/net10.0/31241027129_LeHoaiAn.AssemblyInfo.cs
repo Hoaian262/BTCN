@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("31241027129_LeHoaiAn")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ef52f05f56aeeb2012db342883f9fc62049eb84c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8f0ca4275c27ec8159b4ad95b647791babbb6b03")]
 [assembly: System.Reflection.AssemblyProductAttribute("31241027129_LeHoaiAn")]
 [assembly: System.Reflection.AssemblyTitleAttribute("31241027129_LeHoaiAn")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

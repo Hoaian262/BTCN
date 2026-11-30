@@ -1,35 +1,38 @@
 @model IEnumerable<_31241027129_LeHoaiAn.Models.Genre>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Thể loại";
 }
 
-<h1>Index</h1>
+<section class="genre-page" aria-labelledby="genre-page-title">
+    <header class="genre-header">
+        <i class="bi bi-tags" aria-hidden="true"></i>
+        <h1 id="genre-page-title">Thể loại</h1>
+        <a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-lg" aria-hidden="true"></i> Thêm thể loại</a>
+    </header>
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Name)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Name)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.ID">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.ID">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.ID">Delete</a>
-            </td>
-        </tr>
-}
-    </tbody>
-</table>
+    <div class="genre-panel">
+        @if (Model.Any())
+        {
+            <ul class="genre-list">
+                @foreach (var genre in Model)
+                {
+                    <li class="genre-row">
+                        <div class="genre-name">
+                            <a asp-action="Details" asp-route-id="@genre.ID">@genre.Name</a>
+                            <small>Mã thể loại @genre.ID</small>
+                        </div>
+                        <div class="genre-actions">
+                            <a asp-action="Edit" asp-route-id="@genre.ID" class="btn ghost-btn" aria-label="Sửa thể loại @genre.Name">Sửa</a>
+                            <a asp-action="Delete" asp-route-id="@genre.ID" class="btn ghost-btn genre-delete" aria-label="Xóa thể loại @genre.Name">Xóa</a>
+                        </div>
+                    </li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p class="mb-0">Chưa có thể loại nào.</p>
+        }
+    </div>
+</section>

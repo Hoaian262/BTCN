@@ -1,4 +1,4 @@
-﻿@using Microsoft.AspNetCore.Identity
+@using Microsoft.AspNetCore.Identity
 @using _31241027129_LeHoaiAn.Models
 @using _31241027129_LeHoaiAn.Extension
 @inject SignInManager<IdentityUser> SignInManager
@@ -8,10 +8,10 @@
 @if (SignInManager.IsSignedIn(User))
 {
     <li class="nav-item">
-        <a  class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage">Hello @User.Identity?.Name!</a>
+        <a  class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage">@User.Identity?.Name</a>
     </li>
     <li class="nav-item">
-        <form  class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+        <form  class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Movies", new { area = "" })">
             <button  type="submit" class="nav-link btn btn-link text-dark">Logout</button>
         </form>
     </li>
@@ -19,10 +19,16 @@
 else
 {
     <li class="nav-item">
-        <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Register">Register</a>
+        <a class="nav-link account-icon" asp-area="Identity" asp-page="/Account/Register" title="Đăng ký">
+            <i class="bi bi-person-plus" aria-hidden="true"></i>
+            <span class="visually-hidden">Đăng ký</span>
+        </a>
     </li>
     <li class="nav-item">
-        <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Login">Login</a>
+        <a class="nav-link account-icon" asp-area="Identity" asp-page="/Account/Login" title="Đăng nhập">
+            <i class="bi bi-person-lock" aria-hidden="true"></i>
+            <span class="visually-hidden">Đăng nhập</span>
+        </a>
     </li>
 }
 </ul>

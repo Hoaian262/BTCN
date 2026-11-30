@@ -34,7 +34,7 @@ public MoviesController(
 // trả về đường dẫn để lưu trong CSDL
 private async Task<string> SaveImageAsync(IFormFile file)
 {
-    if (file == null || file.Length == 0)
+    if (file == null || file.Length == 0 || file.Length > 10 * 1024 * 1024)
         return null;
 
     var ext = Path.GetExtension(file.FileName).ToLowerInvariant();
@@ -106,6 +106,7 @@ public async Task<IActionResult> Create(Movie movie)
             await SaveImageAsync(movie.PictureUpload)
             ?? "/images/no-image.jpg";
 
+        movie.BannerPath = await SaveImageAsync(movie.BannerUpload);
         _context.Add(movie);
         await _context.SaveChangesAsync();
 
@@ -156,6 +157,10 @@ public async Task<IActionResult> Edit(int id, Movie movie)
     {
         try
         {
+            var previous = await _context.Movies.AsNoTracking().FirstOrDefaultAsync(m => m.ID == id);
+            if (previous == null) return NotFound();
+            movie.PicturePath = previous.PicturePath;
+            movie.BannerPath = await SaveImageAsync(movie.BannerUpload) ?? previous.BannerPath;
             var newPath = await SaveImageAsync(movie.PictureUpload);
 
             if (newPath != null)
@@ -218,6 +223,11 @@ public async Task<IActionResult> Edit(int id, Movie movie)
             var movie = await _context.Movies.FindAsync(id);
             if (movie != null)
             {
+                if (await _context.ChiTietHoaDons.AnyAsync(x => x.MaMovie == id))
+                {
+                    TempData["Notice"] = "Không thể xóa phim đã có trong đơn hàng.";
+                    return RedirectToAction(nameof(Index));
+                }
                 _context.Movies.Remove(movie);
             }
 
@@ -231,6 +241,10 @@ public async Task<IActionResult> Edit(int id, Movie movie)
         }
     
     
+    public ActionResult Cart() => View("AddToCart", HttpContext.Session.Get<HoaDon>("HoaDon"));
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
     public ActionResult AddToCart(int id)
 {
 // Kiểm tra Id movie tồn tại hay không
@@ -261,8 +275,10 @@ chiTietHoaDon.SoLuong++;
 hoaDon.TongTien = hoaDon.ChiTietHoaDons.Sum(x => x.SoLuong *
 x.MovieObj.Price);
 HttpContext.Session.Set<HoaDon>("HoaDon", hoaDon);
-return View(hoaDon);
+return RedirectToAction(nameof(Cart));
 }
+[HttpPost]
+[ValidateAntiForgeryToken]
 public ActionResult RemoveFromCart(int maMovies)
 {
 var hoaDon = HttpContext.Session.Get<HoaDon>("HoaDon");
@@ -276,8 +292,14 @@ hoaDon.ChiTietHoaDons.Remove(chiTietHoaDon);
 hoaDon.TongTien = hoaDon.ChiTietHoaDons.Sum(x => x.SoLuong *
 x.MovieObj.Price);
 HttpContext.Session.Set<HoaDon>("HoaDon", hoaDon);
-return View("AddToCart", hoaDon);
+return RedirectToAction(nameof(Cart));
 }
+public ActionResult CheckoutCompleted()
+{
+    if (TempData["OrderCompleted"] == null) return RedirectToAction(nameof(Index));
+    return View();
+}
+
 public ActionResult Checkout()
 {
     return View(new ShippingDetail());
@@ -347,6 +369,7 @@ public async Task<ActionResult> Checkout(ShippingDetail detail)
         var gmail = _config["Email:Address"];
         var appPassword = _config["Email:AppPassword"];
 
+        if (!string.IsNullOrWhiteSpace(gmail) && !string.IsNullOrWhiteSpace(appPassword))
         await EmailServiceNew.SendMailGoogleSmtp(
             gmail,
             detail.Email,
@@ -358,7 +381,8 @@ public async Task<ActionResult> Checkout(ShippingDetail detail)
         // Xóa giỏ hàng sau khi đặt hàng
         HttpContext.Session.Remove("HoaDon");
 
-        return View("CheckoutCompleted");
+        TempData["OrderCompleted"] = true;
+        return RedirectToAction(nameof(CheckoutCompleted));
     }
 
     return View(detail);

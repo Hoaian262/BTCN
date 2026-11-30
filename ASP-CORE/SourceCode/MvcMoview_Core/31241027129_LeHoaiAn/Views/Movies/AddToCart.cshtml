@@ -26,8 +26,7 @@ ViewBag.Title = "Giỏ hàng";
 hoaDonChiTiet.MovieObj.Price).ToString("N0"))</td>
 <td>
 
-<a class="btn btn-sm btn-warning" asp-action="RemoveFromCart" asp-
-route-maMovies="@hoaDonChiTiet.MaMovie">Remove</a>
+<form asp-action="RemoveFromCart" asp-route-maMovies="@hoaDonChiTiet.MaMovie" method="post"><button class="btn btn-sm btn-warning">Remove</button></form>
 
 </td>
 </tr>

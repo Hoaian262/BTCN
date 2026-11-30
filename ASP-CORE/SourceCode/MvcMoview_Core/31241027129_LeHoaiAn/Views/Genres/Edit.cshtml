@@ -1,34 +1,28 @@
 @model _31241027129_LeHoaiAn.Models.Genre
 
 @{
-    ViewData["Title"] = "Edit";
+    ViewData["Title"] = "Sửa thể loại";
 }
 
-<h1>Edit</h1>
+<section class="genre-page" aria-labelledby="genre-page-title">
+    <header class="genre-header">
+        <i class="bi bi-pencil" aria-hidden="true"></i>
+        <h1 id="genre-page-title">Sửa thể loại</h1>
+    </header>
 
-<h4>Genre</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Edit">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="ID" />
-            <div class="form-group">
-                <label asp-for="Name" class="control-label"></label>
-                <input asp-for="Name" class="form-control" />
-                <span asp-validation-for="Name" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
-            </div>
-        </form>
-    </div>
-</div>
-
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
+    <form asp-action="Edit" method="post" class="genre-panel genre-panel-narrow">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input type="hidden" asp-for="ID" />
+        <label asp-for="Name">Tên thể loại</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+        <div class="genre-actions">
+            <a asp-action="Index" class="btn ghost-btn">Về danh sách thể loại</a>
+            <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+        </div>
+    </form>
+</section>
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <partial name="_ValidationScriptsPartial" />
 }

@@ -44,6 +44,15 @@ public decimal Price { get; set; }
 public double Rated { get; set; }
 
 public string PicturePath { get; set; }
+[Display(Name = "Ảnh banner")]
+public string BannerPath { get; set; }
+[Display(Name = "Phim nổi bật")]
+public bool IsFeatured { get; set; }
+[Display(Name = "Thứ tự hiển thị")]
+public int DisplayOrder { get; set; }
+[NotMapped]
+[Display(Name = "Tải ảnh banner ngang")]
+public IFormFile BannerUpload { get; set; }
 
 [NotMapped]
 [Display(Name = "Hình ảnh")]

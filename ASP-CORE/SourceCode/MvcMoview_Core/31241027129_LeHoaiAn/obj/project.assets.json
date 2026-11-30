@@ -6569,11 +6569,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "c:\\Users\\Hoai An\\OneDrive\\Desktop\\css2\\Tuan3\\ASP-CORE\\SourceCode\\MvcMoview_Core\\31241027129_LeHoaiAn\\31241027129_LeHoaiAn.csproj",
+      "projectUniqueName": "C:\\Users\\Hoai An\\OneDrive\\Desktop\\css2\\Tuan3\\ASP-CORE\\SourceCode\\MvcMoview_Core\\31241027129_LeHoaiAn\\31241027129_LeHoaiAn.csproj",
       "projectName": "31241027129_LeHoaiAn",
-      "projectPath": "c:\\Users\\Hoai An\\OneDrive\\Desktop\\css2\\Tuan3\\ASP-CORE\\SourceCode\\MvcMoview_Core\\31241027129_LeHoaiAn\\31241027129_LeHoaiAn.csproj",
+      "projectPath": "C:\\Users\\Hoai An\\OneDrive\\Desktop\\css2\\Tuan3\\ASP-CORE\\SourceCode\\MvcMoview_Core\\31241027129_LeHoaiAn\\31241027129_LeHoaiAn.csproj",
       "packagesPath": "C:\\Users\\Hoai An\\.nuget\\packages\\",
-      "outputPath": "c:\\Users\\Hoai An\\OneDrive\\Desktop\\css2\\Tuan3\\ASP-CORE\\SourceCode\\MvcMoview_Core\\31241027129_LeHoaiAn\\obj\\",
+      "outputPath": "C:\\Users\\Hoai An\\OneDrive\\Desktop\\css2\\Tuan3\\ASP-CORE\\SourceCode\\MvcMoview_Core\\31241027129_LeHoaiAn\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\Hoai An\\AppData\\Roaming\\NuGet\\NuGet.Config"

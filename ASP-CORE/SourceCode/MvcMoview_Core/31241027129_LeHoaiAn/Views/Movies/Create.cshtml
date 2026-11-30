@@ -1,74 +1,100 @@
 @model _31241027129_LeHoaiAn.Models.Movie
 
 @{
-    ViewData["Title"] = "Create";
+    ViewData["Title"] = "Add Movie";
 }
 
-<h1>Create</h1>
+<section class="movie-create" aria-labelledby="movie-create-title">
+    <header class="movie-create-header">
+        <i class="bi bi-film" aria-hidden="true"></i>
+        <h1 id="movie-create-title">Add Movie</h1>
+    </header>
 
-<h4>Movie</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-      <form asp-action="Create" enctype="multipart/form-data">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-group">
-                <label asp-for="Title" class="control-label"></label>
-                <input asp-for="Title" class="form-control" />
-                <span asp-validation-for="Title" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Summary" class="control-label"></label>
-                <input asp-for="Summary" class="form-control" />
-                <span asp-validation-for="Summary" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="ReleaseDate" class="control-label"></label>
-                <input asp-for="ReleaseDate" class="form-control" />
-                <span asp-validation-for="ReleaseDate" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Genre" class="control-label"></label>
-                <input asp-for="Genre" class="form-control" />
-                <span asp-validation-for="Genre" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="GenreID" class="control-label"></label>
-                <select asp-for="GenreID" class ="form-control" asp-items="ViewBag.GenreID"></select>
-            </div>
-            <div class="form-group">
-                <label asp-for="Price" class="control-label"></label>
-                <input asp-for="Price" class="form-control" />
-                <span asp-validation-for="Price" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Rated" class="control-label"></label>
-                <input asp-for="Rated" class="form-control" />
-                <span asp-validation-for="Rated" class="text-danger"></span>
-            </div>
+    <form asp-action="Create" method="post" enctype="multipart/form-data">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-<div class="form-group mb-3">
-    <label asp-for="PictureUpload" class="control-label"></label>
+        <div class="movie-create-grid">
+            <section class="movie-create-panel" aria-labelledby="movie-info-title">
+                <h2 id="movie-info-title">Thông tin phim</h2>
+                <div class="movie-create-fields">
+                    <div class="movie-create-wide">
+                        <label asp-for="Title">Tên phim</label>
+                        <input asp-for="Title" class="form-control" />
+                        <span asp-validation-for="Title" class="text-danger"></span>
+                    </div>
+                    <div class="movie-create-wide">
+                        <label asp-for="Summary">Tóm tắt</label>
+                        <textarea asp-for="Summary" class="form-control" rows="4"></textarea>
+                        <span asp-validation-for="Summary" class="text-danger"></span>
+                    </div>
+                    <div>
+                        <label asp-for="GenreID">Thể loại</label>
+                        <select asp-for="GenreID" class="form-select" asp-items="ViewBag.GenreID"></select>
+                        <span asp-validation-for="GenreID" class="text-danger"></span>
+                    </div>
+                    <div>
+                        <label asp-for="Genre">Mã thể loại</label>
+                        <input asp-for="Genre" class="form-control" inputmode="numeric" aria-describedby="genre-code-hint" />
+                        <small id="genre-code-hint">Nhập ID của thể loại đã chọn.</small>
+                        <span asp-validation-for="Genre" class="text-danger"></span>
+                    </div>
+                    <div>
+                        <label asp-for="ReleaseDate">Ngày phát hành</label>
+                        <input asp-for="ReleaseDate" class="form-control" />
+                        <span asp-validation-for="ReleaseDate" class="text-danger"></span>
+                    </div>
+                    <div>
+                        <label asp-for="Rated">Điểm đánh giá</label>
+                        <input asp-for="Rated" class="form-control" aria-describedby="rating-hint" />
+                        <small id="rating-hint">Từ 1 đến 5.</small>
+                        <span asp-validation-for="Rated" class="text-danger"></span>
+                    </div>
+                    <div class="movie-create-wide">
+                        <label asp-for="Price">Giá (₫)</label>
+                        <input asp-for="Price" class="form-control" aria-describedby="price-hint" />
+                        <small id="price-hint">Tối thiểu 5.000 ₫.</small>
+                        <span asp-validation-for="Price" class="text-danger"></span>
+                    </div>
+                </div>
+            </section>
 
-    <input asp-for="PictureUpload"
-           type="file"
-           class="form-control" />
+            <div class="movie-create-sidebar">
+                <section class="movie-create-panel" aria-labelledby="movie-media-title">
+                    <h2 id="movie-media-title">Hình ảnh</h2>
+                    <div class="movie-create-upload">
+                        <label asp-for="PictureUpload"><i class="bi bi-image" aria-hidden="true"></i> Ảnh poster</label>
+                        <input asp-for="PictureUpload" type="file" accept="image/*" class="form-control" />
+                        <span asp-validation-for="PictureUpload" class="text-danger"></span>
+                    </div>
+                    <div class="movie-create-upload">
+                        <label asp-for="BannerUpload"><i class="bi bi-aspect-ratio" aria-hidden="true"></i> Ảnh banner ngang</label>
+                        <input asp-for="BannerUpload" type="file" accept="image/*" class="form-control" />
+                        <span asp-validation-for="BannerUpload" class="text-danger"></span>
+                    </div>
+                </section>
 
-    <span asp-validation-for="PictureUpload"
-          class="text-danger"></span>
-</div>
-
-            <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
+                <section class="movie-create-panel" aria-labelledby="movie-display-title">
+                    <h2 id="movie-display-title">Hiển thị trên trang chủ</h2>
+                    <div class="form-check form-switch">
+                        <input asp-for="IsFeatured" class="form-check-input" />
+                        <label asp-for="IsFeatured" class="form-check-label">Đánh dấu phim nổi bật</label>
+                    </div>
+                    <div>
+                        <label asp-for="DisplayOrder">Thứ tự hiển thị</label>
+                        <input asp-for="DisplayOrder" class="form-control" type="number" min="0" />
+                        <span asp-validation-for="DisplayOrder" class="text-danger"></span>
+                    </div>
+                </section>
             </div>
-        </form>
-    </div>
-</div>
+        </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
+        <footer class="movie-create-actions">
+            <a asp-action="Index" class="btn ghost-btn">Về danh sách phim</a>
+            <button type="submit" class="btn btn-primary"><i class="bi bi-plus-lg" aria-hidden="true"></i> Thêm phim</button>
+        </footer>
+    </form>
+</section>
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <partial name="_ValidationScriptsPartial" />
 }

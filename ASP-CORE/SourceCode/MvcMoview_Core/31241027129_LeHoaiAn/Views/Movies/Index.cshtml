@@ -1,58 +1,50 @@
-
 @model IEnumerable<_31241027129_LeHoaiAn.Models.Movie>
-
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Discover movies";
+    var movies = Model.ToList();
+    var featured = movies.Where(m => m.IsFeatured).OrderBy(m => m.DisplayOrder).ThenBy(m => m.ID).ToList();
+    if (featured.Count == 0) featured = movies.OrderByDescending(m => m.Rated).Take(5).ToList();
 }
-
-<h2>31241027129 - Lê Hoài An</h2>
-
-<div class="container">
-    <div class="row grid-demo">
-        @foreach (var item in Model)
-        {
-            <div class="col-md-4 mb-4">
-
-                <img src="@item.PicturePath"
-                     style="width: 200px;" />
-
-                <p>
-                    @Html.DisplayNameFor(model => model.Title):
-                    @Html.DisplayFor(modelItem => item.Title)
-                </p>
-
-                <p>
-                    @Html.DisplayNameFor(model => model.Rated):
-                    @Html.DisplayFor(modelItem => item.Rated)
-                </p>
-
-                <p>
-                    @Html.DisplayNameFor(model => model.Price):
-                    @Html.DisplayFor(modelItem => item.Price)
-                </p>
-
-                <p>
-                    @Html.DisplayNameFor(model => model.Summary):
-                    @Html.DisplayFor(modelItem => item.Summary)
-                </p>
-
-                <p>
-                    @Html.DisplayNameFor(model => model.ReleaseDate):
-                    @item.ReleaseDate.ToString("dd/MM/yyyy")
-                </p>
-
-                <p>
-                    @Html.DisplayNameFor(model => model.Genre):
-                    @Html.DisplayFor(modelItem => item.GenreObj.Name)
-                </p>
-
-                <a class="btn btn-primary"
-                   asp-action="AddToCart"
-                   asp-route-id="@item.ID">
-                    Mua
-                </a>
-
-            </div>
-        }
-    </div>
-</div>
+@if (TempData["Notice"] is string notice) { <div class="alert alert-warning">@notice</div> }
+@if (featured.Count > 0)
+{
+<section class="hero-carousel" aria-label="Featured movies" aria-roledescription="carousel">
+  <div class="hero-viewport"><div class="hero-track">
+  @foreach(var movie in featured)
+  {
+    <article class="hero-slide" aria-label="@movie.Title">
+      <img class="hero-art" src="@(movie.BannerPath ?? movie.PicturePath ?? "/images/no-image.jpg")" alt="" />
+      <div class="hero-shade"></div>
+      <div class="hero-copy"><div class="eyebrow">COWVIE SELECTS / FEATURED</div><h1>@movie.Title</h1><div class="movie-meta"><span class="star">★ @movie.Rated.ToString("0.0")</span><span>@movie.GenreObj?.Name</span><span>@movie.ReleaseDate.Year</span></div>@if (!string.IsNullOrWhiteSpace(movie.Summary))
+      {
+        <div class="hero-summary">
+          <p>@movie.Summary</p>
+          <button type="button" class="hero-summary-more" aria-haspopup="dialog" aria-controls="movie-summary-dialog" hidden>Xem th&#234;m</button>
+        </div>
+      }<div class="hero-price">@movie.Price.ToString("N0") ₫</div><div class="hero-actions"><form asp-action="AddToCart" asp-route-id="@movie.ID" method="post"><button class="btn buy-btn">Buy now <span>↗</span></button></form><a class="btn ghost-btn" asp-action="Details" asp-route-id="@movie.ID">More details</a></div></div>
+    </article>
+  }
+  </div></div>
+  @if (featured.Count > 1)
+  {
+    <button class="hero-arrow prev" aria-label="Previous slide" type="button">
+      <i class="bi bi-chevron-left" aria-hidden="true"></i>
+    </button>
+    <button class="hero-arrow next" aria-label="Next slide" type="button">
+      <i class="bi bi-chevron-right" aria-hidden="true"></i>
+    </button>
+  }
+  <div class="hero-controls"><div class="hero-dots">@for(int i=0;i<featured.Count;i++){<button type="button" data-slide="@i" aria-label="Slide @(i+1)"></button>}</div>@if(featured.Count > 1){<button class="pause-slide" type="button" aria-label="Pause slideshow">Ⅱ</button>}</div>
+</section>
+<dialog id="movie-summary-dialog" class="movie-summary-dialog" aria-labelledby="movie-summary-title">
+  <form method="dialog">
+    <button type="submit" class="ghost-btn" autofocus>Đóng</button>
+  </form>
+  <h2 id="movie-summary-title"></h2>
+  <p class="movie-summary-text"></p>
+</dialog>
+}
+<section class="catalog" id="catalog"><div class="category-strip"><button class="category active" data-genre="all">✦ All movies</button>@foreach(var genre in movies.Where(m=>m.GenreObj!=null).Select(m=>m.GenreObj.Name).Distinct()){<button class="category" data-genre="@genre">◈ @genre</button>}</div>
+<div class="section-head"><div><div class="eyebrow">YOUR NEXT FAVORITE</div><h2>Trending movies</h2></div><input class="movie-search" type="search" placeholder="Search movies…" aria-label="Search movies" /></div>
+<div class="movie-grid">@foreach(var item in movies){<article class="movie-card" data-genre="@item.GenreObj?.Name" data-title="@item.Title"><a asp-action="Details" asp-route-id="@item.ID" class="poster"><img src="@(item.PicturePath ?? "/images/no-image.jpg")" alt="@item.Title" loading="lazy"/><span class="rating">★ @item.Rated.ToString("0.0")</span></a><h3>@item.Title</h3><div class="card-meta">@item.GenreObj?.Name · @item.ReleaseDate.Year</div><div class="card-buy"><strong>@item.Price.ToString("N0") ₫</strong><form asp-action="AddToCart" asp-route-id="@item.ID" method="post"><button class="mini-buy" aria-label="Buy @item.Title">+</button></form></div><div class="manage-links"><a asp-action="Edit" asp-route-id="@item.ID">Edit</a><a asp-action="Delete" asp-route-id="@item.ID">Delete</a></div></article>}</div>
+<p class="empty-state" hidden>No movies found.</p>@if(movies.Count==0){<p>No movies yet. <a asp-action="Create">Add your first movie</a>.</p>}</section>
